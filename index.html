@@ -10,10 +10,12 @@
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 let analyticsLoaded=false;
-function enableAnalytics(){if(analyticsLoaded)return;analyticsLoaded=true;const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=G-2QL0G4DL5C';document.head.appendChild(script);gtag('js',new Date());gtag('config','G-2QL0G4DL5C');}
+function enableAnalytics(){window['ga-disable-G-2QL0G4DL5C']=false;if(analyticsLoaded)return;analyticsLoaded=true;const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=G-2QL0G4DL5C';document.head.appendChild(script);gtag('js',new Date());gtag('config','G-2QL0G4DL5C');}
 function analyticsPreference(){try{return localStorage.getItem('jt-analytics');}catch{return null;}}
 function setAnalyticsPreference(value){try{localStorage.setItem('jt-analytics',value);}catch{}if(value==='yes'){enableAnalytics();}else{window['ga-disable-G-2QL0G4DL5C']=true;}if(value==='yes')window['ga-disable-G-2QL0G4DL5C']=false;const status=document.getElementById('analytics-status');if(status)status.textContent=value==='yes'?'Analytics enabled.':'Analytics disabled.';}
 if(analyticsPreference()==='yes')enableAnalytics();
+document.addEventListener('click',function(event){const link=event.target.closest('a[href]');if(!link||!analyticsLoaded||window['ga-disable-G-2QL0G4DL5C'])return;const url=new URL(link.href);if(url.hostname!=='jtstudiodesignstore.etsy.com')return;const match=url.pathname.match(/^\/listing\/(\d+)/);gtag('event','etsy_outbound_click',{destination_type:match?'listing':'shop',listing_id:match?match[1]:'',link_url:url.href});});
+document.addEventListener('DOMContentLoaded',function(){const status=document.getElementById('analytics-status');const pref=analyticsPreference();if(status)status.textContent=pref==='yes'?'Analytics enabled.':pref==='no'?'Analytics disabled.':'No analytics preference selected.';});
 </script>
 
   <title>Printable Kids Coloring & Learning Activities | JT Studio Design</title>
