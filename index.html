@@ -455,9 +455,18 @@ document.addEventListener('DOMContentLoaded',function(){const status=document.ge
 	  display: block;
 	  margin: auto;
 	}
-  .brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}.brand img{border-radius:14px;object-fit:cover;flex-shrink:0}.brand strong{display:block;font-size:20px}.brand span{display:block;color:#126b70;font-weight:700;font-size:14px}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b47800;outline-offset:3px}.product{display:flex;flex-direction:column}.product .content{flex:1;display:flex;flex-direction:column}.card-actions{margin-top:auto}.social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0}.social-links a{color:#126b70;font-weight:700}.privacy-controls{margin:12px auto;max-width:720px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}.privacy-controls button{padding:9px 14px;margin:5px;border:1px solid #126b70;border-radius:8px;background:white;color:#123e59;cursor:pointer}.privacy-controls button:first-of-type{background:#126b70;color:white}@media(max-width:759px){.video-card{order:0}video{aspect-ratio:4/3;object-fit:contain}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.skip-link{position:absolute;left:12px;top:12px;transform:translateY(-200%);background:white;padding:12px;z-index:10}.skip-link:focus{transform:none}.cookie-banner[hidden]{display:none}.cookie-banner{position:fixed;z-index:100;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 24px));max-height:80vh;overflow:auto;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 36px #123e5940;padding:18px;text-align:left}.cookie-banner h2{font-size:20px;margin:0 0 6px}.cookie-banner p{font-size:14px;margin:0 0 12px}.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.cookie-actions button{flex:1 1 130px;min-height:44px;padding:10px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}.cookie-banner a,.cookie-settings{color:var(--accent-dark);font-size:14px;text-decoration:underline}.cookie-settings{background:none;border:0;cursor:pointer;padding:8px}</style>
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}.brand img{border-radius:14px;object-fit:cover;flex-shrink:0}.brand strong{display:block;font-size:20px}.brand span{display:block;color:#126b70;font-weight:700;font-size:14px}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b47800;outline-offset:3px}.product{display:flex;flex-direction:column}.product .content{flex:1;display:flex;flex-direction:column}.card-actions{margin-top:auto}.social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0}.social-links a{color:#126b70;font-weight:700}.privacy-controls{margin:12px auto;max-width:720px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}.privacy-controls button{padding:9px 14px;margin:5px;border:1px solid #126b70;border-radius:8px;background:white;color:#123e59;cursor:pointer}.privacy-controls button:first-of-type{background:#126b70;color:white}@media(max-width:759px){.video-card{order:0}video{aspect-ratio:4/3;object-fit:contain}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.skip-link{position:absolute;left:12px;top:12px;transform:translateY(-200%);background:white;padding:12px;z-index:10}.skip-link:focus{transform:none}.cookie-banner[hidden]{display:none}.cookie-banner{position:fixed;z-index:100;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 24px));max-height:80vh;overflow:auto;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 36px #123e5940;padding:18px;text-align:left}.cookie-banner h2{font-size:20px;margin:0 0 6px}.cookie-banner p{font-size:14px;margin:0 0 12px}.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.cookie-actions button{flex:1 1 130px;min-height:44px;padding:10px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}.cookie-banner a,.cookie-settings{color:var(--accent-dark);font-size:14px;text-decoration:underline}.cookie-settings{background:none;border:0;cursor:pointer;padding:8px}/* Consent occupies its own layout space, never overlays interactive content. */
+.cookie-banner{position:relative;bottom:auto;left:auto;transform:none;margin:12px auto 0;max-height:none;overflow:visible}
+@media(max-width:480px){.cookie-banner{padding:12px}.cookie-banner h2{font-size:18px}.cookie-banner p{font-size:13px}.cookie-actions{gap:6px}.cookie-actions button{flex:1 1 110px;font-size:13px;padding:8px}}
+</style>
 </head>
 <body>
+<section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+<h2 id="cookie-title">Your privacy matters</h2>
+<p>We use optional Google Analytics cookies to understand how visitors use our website. You can accept or decline and change your choice at any time.</p>
+<div class="cookie-actions"><button type="button" data-consent="yes">Accept analytics</button><button type="button" data-consent="no">Reject analytics</button></div>
+<a href="privacy.html">Privacy policy</a>
+</section>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="wrap" id="top">
     <main id="main-content" tabindex="-1">
@@ -489,7 +498,7 @@ document.addEventListener('DOMContentLoaded',function(){const status=document.ge
 	  </div>
 
 	  <div class="video-card">
-		<video autoplay loop controls muted playsinline preload="auto" poster="Images/pixel-game-preview.webp">
+		<video loop controls muted playsinline preload="none" poster="Images/pixel-game-preview.webp">
           <source src="Images/Post For Pinterest.mp4" type="video/mp4">
         </video>
 		<div class="video-caption">Interactive pixel color activity preview</div>
@@ -682,20 +691,20 @@ document.addEventListener('DOMContentLoaded',function(){const status=document.ge
       Instant download · Printable PDFs · Interactive kids activities
     </footer>
   </div>
-<section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
-<h2 id="cookie-title">Your privacy matters</h2>
-<p>We use optional Google Analytics cookies to understand how visitors use our website. You can accept or decline and change your choice at any time.</p>
-<div class="cookie-actions"><button type="button" data-consent="yes">Accept analytics</button><button type="button" data-consent="no">Reject analytics</button></div>
-<a href="privacy.html">Privacy policy</a>
-</section>
+
 <script>
 (function(){
  const banner=document.getElementById('cookie-banner'), settings=document.getElementById('cookie-settings');
- function show(focus){banner.hidden=false;settings.setAttribute('aria-expanded','true');if(focus)banner.querySelector('button').focus();}
+ function show(focus){banner.hidden=false;settings.setAttribute('aria-expanded','true');if(focus){banner.scrollIntoView({block:'start',behavior:'instant'});banner.querySelector('button').focus({preventScroll:true});}}
  function hide(){banner.hidden=true;settings.setAttribute('aria-expanded','false');}
  settings.addEventListener('click',()=>{if(banner.hidden)show(true);else hide();});
- banner.querySelectorAll('[data-consent]').forEach(button=>button.addEventListener('click',()=>{const fromKeyboard=button.matches(':focus-visible');setAnalyticsPreference(button.dataset.consent);hide();if(fromKeyboard)settings.focus({preventScroll:true});}));
+ banner.querySelectorAll('[data-consent]').forEach(button=>button.addEventListener('click',()=>{const fromKeyboard=button.matches(':focus-visible');setAnalyticsPreference(button.dataset.consent);hide();if(fromKeyboard){const first=document.querySelector('.skip-link');first.focus();}}));
  if(!['yes','no'].includes(analyticsPreference()))show(false);
+ const video=document.querySelector('video');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let started=false;
+ function start(){if(started||motion.matches)return;started=true;video.play().catch(()=>{});}
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!motion.matches){start();observer.disconnect();}},{threshold:0.15});observer.observe(video);}else start();
 })();
 </script>
 </body>
